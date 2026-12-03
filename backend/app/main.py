@@ -10,6 +10,7 @@ from app.routes.incident import router as incident_router
 from app.routes.voice import router as voice_router
 from app.routes.call import router as call_router
 from app.routes.assistant import router as assistant_router
+from app.routes.transcription import router as transcription_router
 
 
 app = FastAPI(
@@ -35,6 +36,7 @@ app.include_router(incident_router)
 app.include_router(voice_router)
 app.include_router(call_router)
 app.include_router(assistant_router)
+app.include_router(transcription_router)
 
 
 @app.get("/")
