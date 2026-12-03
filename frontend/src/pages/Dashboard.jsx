@@ -27,6 +27,7 @@ import ResourcePanel from "../components/ResourcePanel";
 import WhatIfPanel from "../components/WhatIfPanel";
 import OperationalFeed from "../components/OperationalFeed";
 import AssistantPanel from "../components/AssistantPanel";
+import SpeechTranscriptionPanel from "../components/SpeechTranscriptionPanel";
 
 
 const DEFAULT_INCIDENT = {
@@ -765,6 +766,7 @@ export default function Dashboard({ user, accessToken, onLogout }) {
               </div>
             )}
             {renderModule()}
+            <SpeechTranscriptionPanel />
           </main>
         </div>
       </div>
