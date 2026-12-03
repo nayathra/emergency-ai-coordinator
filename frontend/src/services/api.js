@@ -56,3 +56,24 @@ export function askAssistant(question, context, language = "en") {
     body: JSON.stringify({ question, language, ...context }),
   });
 }
+
+
+export async function transcribeAudio(file, language = "auto") {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("language", language);
+  let response;
+  try {
+    response = await fetch(`${BASE_URL}/voice/transcribe`, { method: "POST", body: form });
+  } catch (err) {
+    throw new ApiError("Unable to reach the speech transcription service. Check that the FastAPI backend is running.", { status: null, detail: err.message });
+  }
+  const raw = await response.text();
+  let body = null;
+  try { body = raw ? JSON.parse(raw) : null; } catch { body = null; }
+  if (!response.ok) {
+    throw new ApiError(body?.detail || `Speech transcription failed (HTTP ${response.status}).`, { status: response.status, detail: body?.detail });
+  }
+  if (!body?.text) throw new ApiError("The transcription service returned no transcript.", { status: response.status });
+  return body;
+}
